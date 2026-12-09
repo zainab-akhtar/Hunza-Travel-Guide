@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Planner | Hunza Valley Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page" id="top">
+  <header>
+    <p class="site-name">Explore Pakistan</p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="visit.html">Visitor Info</a></li>
+        <li><a href="plan.html" class="current">Trip Planner</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="single">
+    <h1>Trip Planner</h1>
+    <p>Tell us about your trip and we will get in touch.</p>
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Traveller Details</legend>
+        <label for="fullname">Full name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="e.g. Ayesha Khan" required autofocus>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="mobile">Mobile number</label>
+        <input type="tel" id="mobile" name="mobile" pattern="03[0-9]{9}" title="11 digits starting with 03, for example 03001234567" placeholder="03001234567">
+
+        <label for="city">Departure city</label>
+        <input type="text" id="city" name="city" list="cities">
+        <datalist id="cities">
+          <option value="Lahore"><option value="Islamabad"><option value="Karachi">
+          <option value="Peshawar"><option value="Multan"><option value="Faisalabad">
+        </datalist>
+
+        <label for="travellers">Travellers</label>
+        <input type="number" id="travellers" name="travellers" min="1" max="12" value="1">
+      </fieldset>
+
+      <fieldset>
+        <legend>Trip Preferences</legend>
+        <label for="arrdate">Arrival date</label>
+        <input type="date" id="arrdate" name="arrdate" min="2026-12-10" required>
+
+        <label for="arrtime">Arrival time</label>
+        <input type="time" id="arrtime" name="arrtime">
+
+        <p class="group-title">Trip type</p>
+        <div class="choices">
+          <input type="radio" id="solo" name="triptype" value="solo"><label for="solo" class="inline">Solo</label>
+          <input type="radio" id="family" name="triptype" value="family" checked><label for="family" class="inline">Family</label>
+          <input type="radio" id="friends" name="triptype" value="friends"><label for="friends" class="inline">Friends</label>
+        </div>
+
+        <label for="transport">Transport</label>
+        <select id="transport" name="transport">
+          <optgroup label="By road">
+            <option value="car" selected>Private car</option>
+            <option value="coach">Coach</option>
+          </optgroup>
+          <optgroup label="By air or rail">
+            <option value="flight">Flight to Gilgit</option>
+            <option value="train">Train then road</option>
+          </optgroup>
+        </select>
+
+        <p class="group-title">Activities</p>
+        <div class="choices">
+          <input type="checkbox" id="photo" name="activities" value="photography"><label for="photo" class="inline">Photography</label>
+          <input type="checkbox" id="hiking" name="activities" value="hiking"><label for="hiking" class="inline">Hiking</label>
+          <input type="checkbox" id="food" name="activities" value="food-tour"><label for="food" class="inline">Food tour</label>
+          <input type="checkbox" id="history" name="activities" value="history-walk"><label for="history" class="inline">History walk</label>
+        </div>
+
+        <label for="budget">Budget per person (PKR 5,000 to 100,000)</label>
+        <input type="range" id="budget" name="budget" min="5000" max="100000" step="5000" value="30000">
+
+        <label for="requests">Special requests</label>
+        <textarea id="requests" name="requests" rows="4" cols="40" maxlength="250"></textarea>
+
+        <div class="choices">
+          <input type="checkbox" id="agree" name="agree" value="yes" required><label for="agree" class="inline">I agree to be contacted</label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Send Plan</button>
+      <button type="reset">Clear</button>
+    </form>
+  </main>
+
+  <footer>
+    <address class="contact" id="contact">Contact: <a href="mailto:info@explorepakistan.example">info@explorepakistan.example</a></address>
+    <p>Image credits: illustrations created for this project as placeholders; replace with free photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> or <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> and name the photographer here.</p>
+    <p>&copy; 2026 Explore Pakistan. All rights reserved.</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+</div>
+</body>
+</html>
