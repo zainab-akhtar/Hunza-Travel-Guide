@@ -1,0 +1,148 @@
+/* Theme colours: glacier blue #1f6f8b, apricot orange #f4a259, snow white #f4f9fb */
+
+/* 1. Reset */
+* {
+  box-sizing: border-box;
+}
+
+/* 2. Base page */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;            /* rem: relative to the root font size */
+  line-height: 1.6;
+  background-color: #f4f9fb;
+  color: #22313a;
+  margin: 0;
+}
+
+/* 3. Headings */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1f6f8b;
+}
+h1 { font-size: 2.2rem; letter-spacing: 2px; text-transform: uppercase; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.25rem; }
+
+/* 4. ID selectors */
+#page-title { margin-top: 0; }
+#hero { border-radius: 12px; width: 100%; }
+
+/* 10. Page layout: centred wrapper, flex row with gap */
+.page {
+  max-width: 1000px;          /* px: fixed maximum page width */
+  margin: 0 auto;
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+}
+.layout {
+  display: flex;
+  gap: 24px;
+  padding: 20px;
+}
+main { flex: 3; }
+aside {
+  flex: 1;
+  background: #e3f1f6;
+  padding: 1em;               /* em: relative to the element's font size */
+  border-radius: 8px;
+  align-self: flex-start;
+}
+main.single { padding: 20px; }
+
+header {
+  background: #1f6f8b;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.site-name { color: #ffffff; font-size: 1.4rem; font-weight: bold; margin: 0; }
+
+/* 6. Descendant selectors */
+header nav ul { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; }
+header nav a { color: #ffffff; text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+aside dt { font-weight: bold; color: #1f6f8b; margin-top: 10px; }
+aside dd { margin-left: 0; }
+
+/* 7. Pseudo-classes */
+a { color: #1f6f8b; }
+a:hover { color: #f4a259; }
+header nav a:hover, header nav a.current { background: #f4a259; color: #22313a; }
+
+/* 5. Card */
+.card {
+  padding: 16px;
+  border: 1px solid #b9d9e4;
+  border-radius: 10px;
+  margin: 16px 0;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(31, 111, 139, 0.25);
+}
+
+/* 13. Images */
+img { max-width: 100%; height: auto; }
+.round { border-radius: 10px; }
+.icon { width: 24px; height: 24px; vertical-align: middle; }
+figure { margin: 0 0 20px; }
+figcaption { font-style: italic; font-size: 0.9rem; text-align: center; }
+
+details { background: #eef6f9; padding: 8px 12px; margin: 8px 0; border-radius: 6px; }
+summary { cursor: pointer; font-weight: bold; }
+
+footer {
+  background: #22313a;
+  color: #f4f9fb;
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  width: 100%;                /* %: full width of the wrapper */
+}
+footer a { color: #f4a259; }
+address { font-style: normal; }
+
+/* 8. Tables */
+table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+caption { font-weight: bold; font-size: 1.1rem; color: #1f6f8b; text-align: left; padding-bottom: 8px; }
+th, td { border: 1px solid #b9d9e4; padding: 10px; text-align: left; }
+thead th { background: #1f6f8b; color: #ffffff; }
+tbody th, tfoot th { background: #d6eaf1; }
+tfoot td { font-weight: bold; }
+tbody tr:nth-child(even) { background: #eef6f9; }
+
+/* 9. Forms */
+fieldset { border: 1px solid #b9d9e4; border-radius: 10px; margin-bottom: 20px; padding: 16px; }
+legend { font-weight: bold; color: #1f6f8b; padding: 0 8px; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+label.inline { display: inline; font-weight: normal; margin: 0 14px 0 4px; }
+.group-title { margin: 14px 0 4px; font-weight: bold; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
+input[type="date"], input[type="time"], select, textarea {
+  width: 100%;
+  max-width: 420px;
+  padding: 8px;
+  border: 1px solid #8fb7c6;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+input:focus, select:focus, textarea:focus { border-color: #f4a259; outline: 2px solid #f4a259; }
+button {
+  background: #1f6f8b; color: #ffffff; border: none; padding: 10px 22px;
+  border-radius: 6px; font-size: 1rem; cursor: pointer; margin-right: 8px;
+}
+button:hover { background: #f4a259; color: #22313a; }
+
+/* 14. Small screens */
+@media (max-width: 700px) {
+  .layout { flex-direction: column; }
+  header nav ul { flex-direction: column; gap: 4px; }
+  header nav a { display: block; }
+}
+
+/* 15. Specificity proof: three conflicting colour rules for the same element,
+   the footer <address class="contact" id="contact"> */
+address { color: #ff9999; }          /* element selector: specificity 0,0,1 (pink) */
+.contact { color: #f4a259; }         /* class selector:   specificity 0,1,0 (orange) */
+#contact { color: #ffffff; }         /* ID selector:      specificity 1,0,0 (white) */
+/* Winner: white. The ID selector has the highest specificity, so it beats the
+   class and element selectors regardless of the order they are written in. */
